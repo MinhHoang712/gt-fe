@@ -1,0 +1,9 @@
+{
+  "app_title": "Hệ thống quản lý",
+  "menu": {
+    "home": "Trang chủ",
+    "users": "Người dùng",
+    "vehicles": "Phương tiện",
+    "login": "Đăng nhập"
+  }
+}
