@@ -2,7 +2,7 @@ import { Grid, Card, CardContent, Typography, Box } from "@mui/material";
 import { PieChart, BarChart } from "@mui/x-charts";
 import { useTranslation } from "react-i18next";
 
-export default function Home() {
+function Home() {
   const { t } = useTranslation();
   const days = [
   t("dashboard.days.mon"),
@@ -156,3 +156,5 @@ export default function Home() {
     </Grid>
   );
 }
+
+export default Home

@@ -9,7 +9,6 @@ import { useTheme } from "@mui/material/styles";
 export default function MainLayout() {
   const theme = useTheme();
 
-
   return (
     <Box sx={{ display: "flex" }}>
       <Sidebar />
@@ -36,9 +35,10 @@ export default function MainLayout() {
           <Box sx={theme.mixins.toolbar} />
 
 
-          <Box component="main" sx={{ flexGrow: 1, p: 2 }}>
+          <Box component="main" sx={{ p: 2 }}>
             <Outlet />
           </Box>
+
         </Box>
 
         <Footer />
@@ -47,3 +47,4 @@ export default function MainLayout() {
     </Box>
   );
 }
+ 
