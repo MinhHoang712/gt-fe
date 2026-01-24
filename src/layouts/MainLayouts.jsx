@@ -25,7 +25,7 @@ export default function MainLayout() {
       >
         <Box
           sx={{
-            height: "100vh",
+            minHeight: "100vh",
             display: "flex",
             flexDirection: "column",
           }}
@@ -34,8 +34,7 @@ export default function MainLayout() {
 
           <Box sx={theme.mixins.toolbar} />
 
-
-          <Box component="main" sx={{ p: 2 }}>
+          <Box component="main" sx={{ p: 2, flex: 1, overflow: "hidden" }}>
             <Outlet />
           </Box>
 

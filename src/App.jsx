@@ -5,6 +5,7 @@ import { Box } from "@mui/material";
 import MainLayout from "./layouts/MainLayouts";
 import Home from "./pages/Home/Home";
 import Vehicles from "./pages/Vehicles/Vehicles.";
+import Users from "./pages/Users/Users";
 import './App.css'
 
 
@@ -16,8 +17,10 @@ function App() {
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
-          {/* <Route path="/users" element={<Users />} /> */}
+          <Route path="/users" element={<Users />} />
           <Route path="/vehicles" element={<Vehicles />} />
+          {/* <Route path="/vehicles" element={<Vehicles />} /> */}
+
         </Route>
       </Routes>
     </BrowserRouter>

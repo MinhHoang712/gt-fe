@@ -123,7 +123,6 @@ function Vehicles() {
             <Grid item xs={12} sx={{ width: "100%" }}>
                 <Card sx={{ width: "100%" }}>
                     <CardContent  >
-                        {/* ===== HEADER ===== */}
                         <Box
                             sx={{
                                 display: "flex",
@@ -137,7 +136,6 @@ function Vehicles() {
                             </Typography>
                             <Box sx={{
                                 display: "flex",
-
                                 gap: 2
                             }}>
                                 <TextField
@@ -187,7 +185,10 @@ function Vehicles() {
                         </Box>
 
                         {/* ===== TABLE ===== */}
-                        <TableContainer sx={{ width: "100%" }}>
+
+                        <TableContainer sx={{
+                            width: "100%"
+                        }}>
                             <Table sx={{ minWidth: "100%" }}>
                                 <TableHead>
                                     <TableRow>
@@ -232,6 +233,7 @@ function Vehicles() {
                             </Table>
                         </TableContainer>
 
+
                         {/* ===== PAGINATION ===== */}
                         <TablePagination
                             component="div"
@@ -241,6 +243,9 @@ function Vehicles() {
                             page={page}
                             onPageChange={(_, p) => setPage(p)}
                         />
+
+
+
 
                         <Dialog open={openDetail} onClose={handleCloseDetail} maxWidth="lg" fullWidth>
                             <DialogTitle>{t("vehicle.detailTitle")}</DialogTitle>
@@ -321,7 +326,7 @@ function Vehicles() {
                                                     disabled
                                                 />
                                             </Grid>
-                                             
+
                                         </Grid>
 
 
@@ -341,7 +346,7 @@ function Vehicles() {
                                                 </TableRow>
                                             </TableHead>
                                             <TableBody>
-                                                {selectedVehicle.inspections?.map((item, idx) => (
+                                                {selectedVehicle?.inspections?.map((item, idx) => (
                                                     <TableRow key={idx}>
                                                         <TableCell>{item.date}</TableCell>
                                                         <TableCell>{item.center}</TableCell>
@@ -369,7 +374,7 @@ function Vehicles() {
                                                 backgroundColor: "#1e3a8a", // xanh nhạt
                                             }}>
                                                 <TableRow>
-                                                    <TableCell  sx={{ color: "#fff" }}>{t("violation.date")}</TableCell>
+                                                    <TableCell sx={{ color: "#fff" }}>{t("violation.date")}</TableCell>
                                                     <TableCell sx={{ color: "#fff" }}>{t("violation.behavior")}</TableCell>
                                                     <TableCell sx={{ color: "#fff" }}>{t("violation.location")}</TableCell>
                                                     <TableCell sx={{ color: "#fff" }}>{t("violation.fine")}</TableCell>
@@ -377,7 +382,7 @@ function Vehicles() {
                                                 </TableRow>
                                             </TableHead>
                                             <TableBody>
-                                                {selectedVehicle.violations?.map((item, idx) => (
+                                                {selectedVehicle?.violations?.map((item, idx) => (
                                                     <TableRow key={idx}>
                                                         <TableCell>{item.date}</TableCell>
                                                         <TableCell>{item.behavior}</TableCell>
