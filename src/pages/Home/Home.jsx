@@ -66,6 +66,7 @@ function Home() {
 
           <Box
             sx={{
+              minHeight: 220,
               height: "100%",
               display: "flex",
               alignItems: "center",
@@ -83,7 +84,6 @@ function Home() {
         </Box>
       </Grid>
 
-      {/* Góc 3 */}
       <Grid item xs={12} md={6} sx={{
         height: { xs: "auto", md: "50%" },
         width: { xs: "auto", md: "50%" },
