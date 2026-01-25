@@ -10,6 +10,9 @@ import Organizations from "./pages/Organizations/Organizations";
 import Violations from "./pages/Violations/Violations";
 import Violation from "./pages/Violations/Violation";
 import CreateViolation from "./pages/Violations/CreateViolation";
+import InspectionsRequest from "./pages/Inspections/InspectionsRequest";
+import CreateInspections from "./pages/Inspections/CreateInspections";
+import Officers from "./pages/Users/Officers";
 import './App.css'
 
 function App() {
@@ -20,12 +23,14 @@ function App() {
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/users" element={<Users />} />
+          <Route path="/officers" element={<Officers />} />
           <Route path="/vehicles" element={<Vehicles />} />
           <Route path="/organization" element={<Organizations />} />
           <Route path="/violations" element={<Violations />} />
           <Route path="/violation/:id" element={<Violation />} />
           <Route path="/violations/create" element={<CreateViolation />} />
-
+          <Route path="/inspection-request" element={<InspectionsRequest />} />
+          <Route path="/inspection-request/create" element={<CreateInspections />} />
 
         </Route>
       </Routes>

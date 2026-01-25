@@ -41,13 +41,13 @@ const mockVehicles = Array.from({ length: 38 }).map((_, i) => ({
 
     inspectionExpiry: "30/12/2025",
     status: i % 3 === 0 ? "locked" : "active",
-    reportLost: i % 7 === 0,
+    reportLost: i % 7 === 0 ? "true" : "false",
 
     inspections: [
         {
             date: "10/01/2024",
             center: "TT Đăng kiểm 2903D",
-            result: "pass",
+            result: "pass", 
             expiry: "10/01/2025",
         },
         {
@@ -197,6 +197,7 @@ function Vehicles() {
                                         <TableCell>{t("vehicle.brand")}</TableCell>
                                         <TableCell>{t("vehicle.type")}</TableCell>
                                         <TableCell>{t("vehicle.inspectionExpiry")}</TableCell>
+                                        <TableCell>{t("vehicle.reportLost")}</TableCell>
                                         <TableCell>{t("vehicle.status")}</TableCell>
                                     </TableRow>
                                 </TableHead>
@@ -216,6 +217,10 @@ function Vehicles() {
                                                     {t(`vehicle.types.${row.type}`)}
                                                 </TableCell>
                                                 <TableCell>{row.inspectionExpiry}</TableCell>
+                                                <TableCell>
+                                                    {t(`vehicle.types.${row.reportLost}`)}
+                                                </TableCell>
+
                                                 <TableCell>
                                                     {t(`vehicle.statuses.${row.status}`)}
                                                 </TableCell>
@@ -325,6 +330,28 @@ function Vehicles() {
                                                     fullWidth
                                                     disabled
                                                 />
+                                            </Grid>
+
+                                            <Grid item xs={12} md={4}>
+                                                <TextField
+                                                    select
+                                                    label={t("vehicle.reportLost")}
+                                                    value={editVehicle.reportLost}
+                                                    onChange={(e) =>
+                                                        setEditVehicle({
+                                                            ...editVehicle,
+                                                            reportLost: e.target.value === "true",
+                                                        })
+                                                    }
+                                                    fullWidth
+                                                >
+                                                    <MenuItem value="false">
+                                                        {t("common.no")}
+                                                    </MenuItem>
+                                                    <MenuItem value="true">
+                                                        {t("common.yes")}
+                                                    </MenuItem>
+                                                </TextField>
                                             </Grid>
 
                                         </Grid>
