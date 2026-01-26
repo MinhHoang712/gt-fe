@@ -14,7 +14,8 @@ import {
     Divider,
     Dialog,
     DialogTitle,
-    DialogContent, Grid, TextField, DialogActions
+    DialogContent, Grid, TextField, DialogActions,
+    Table, TableContainer, TableBody, TableHead, TableFooter, TablePagination, TableRow, Card, TableCell
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import SearchIcon from "@mui/icons-material/Search";
@@ -31,6 +32,8 @@ import LockIcon from "@mui/icons-material/Lock";
 import LogoutIcon from "@mui/icons-material/Logout";
 
 function AdminOfficerView() {
+    const { t, i18n } = useTranslation();
+
     return (
         <Grid container spacing={2} mt={1}>
             <Grid item xs={12} md={6}>
@@ -53,11 +56,14 @@ function AdminOfficerView() {
 }
 
 function UserAccountView() {
+    const { t, i18n } = useTranslation();
+
     const [edit, setEdit] = useState({
         name: "Nguyễn Văn A",
         phone: "0901234567",
     });
 
+    
     return (
         <>
             {/* ===== BASIC INFO (EDITABLE) ===== */}
@@ -78,8 +84,47 @@ function UserAccountView() {
 
                 <Grid item xs={12} md={6}>
                     <TextField
+                        label={t("account.identity")}
+                        value={edit.identity}
+                        onChange={(e) => setEdit({ ...edit, phone: e.target.value })}
+                        fullWidth
+                        size="small"
+                    />
+                </Grid>
+
+                <Grid item xs={12} md={6}>
+                    <TextField
                         label={t("account.phone")}
                         value={edit.phone}
+                        onChange={(e) => setEdit({ ...edit, phone: e.target.value })}
+                        fullWidth
+                        size="small"
+                    />
+                </Grid>
+
+                <Grid item xs={12} md={6}>
+                    <TextField
+                        label={t("account.address")}
+                        value={edit.address}
+                        onChange={(e) => setEdit({ ...edit, phone: e.target.value })}
+                        fullWidth
+                        size="small"
+                    />
+                </Grid>
+
+                <Grid item xs={12} md={6}>
+                    <TextField
+                        label={t("account.birthday")}
+                        value={edit.birthday}
+                        onChange={(e) => setEdit({ ...edit, phone: e.target.value })}
+                        fullWidth
+                        size="small"
+                    />
+                </Grid>
+                <Grid item xs={12} md={6}>
+                    <TextField
+                        label={t("account.status")}
+                        value={edit.status}
                         onChange={(e) => setEdit({ ...edit, phone: e.target.value })}
                         fullWidth
                         size="small"
@@ -92,45 +137,79 @@ function UserAccountView() {
                 {t("vehicle.list")}
             </Typography>
 
-            <TableContainer component={Card} sx={{ mb: 3 }}>
+            <TableContainer sx={{ mb: 3 }}>
                 <Table size="small">
                     <TableHead>
                         <TableRow>
-                            <TableCell>Biển số</TableCell>
-                            <TableCell>Loại</TableCell>
-                            <TableCell>Hạn đăng kiểm</TableCell>
+                            <TableCell>{t("vehicle.plate")}</TableCell>
+                            <TableCell>{t("vehicle.brand")}</TableCell>
+                            <TableCell>{t("vehicle.type")}</TableCell>
+                            <TableCell>{t("vehicle.inspectionExpiry")}</TableCell>
+                            <TableCell>{t("vehicle.status")}</TableCell>
                         </TableRow>
                     </TableHead>
                     <TableBody>
-                        <TableRow>
-                            <TableCell>30A-12345</TableCell>
-                            <TableCell>Ô tô</TableCell>
-                            <TableCell>05/02/2026</TableCell>
-                        </TableRow>
+                        {edit?.vehicles?.map((item, idx) => (
+                            <TableRow key={idx} >
+                                <TableCell>{item.plate}</TableCell>
+                                <TableCell>{item.brand}</TableCell>
+                                <TableCell>{item.type}</TableCell>
+                                <TableCell>{item.inspectionExpiry}</TableCell>
+                                <TableCell>
+                                    <Chip
+                                        label={t(`inspection.results.${item.result}`)}
+                                        color={item.result === "pass" ? "success" : "error"}
+                                        size="small"
+                                    />
+                                </TableCell>
+                            </TableRow>
+
+                        ))}
+
                     </TableBody>
                 </Table>
-            </TableContainer>
+            </TableContainer >
 
             {/* ===== VIOLATION HISTORY ===== */}
-            <Typography fontWeight={600} mb={1}>
+            < Typography fontWeight={600} mb={1} >
                 {t("violation.history")}
-            </Typography>
+            </Typography >
 
-            <TableContainer component={Card}>
+            <TableContainer>
                 <Table size="small">
                     <TableHead>
                         <TableRow>
-                            <TableCell>Ngày</TableCell>
-                            <TableCell>Hành vi</TableCell>
-                            <TableCell>Phạt</TableCell>
+                            <TableCell>{t("vehicle.plate")}</TableCell>
+                            <TableCell>{t("violation.dateTime")}</TableCell>
+                            <TableCell>{t("violation.behavior")}</TableCell>
+                            <TableCell>{t("violation.vehicleType")}</TableCell>
+                            <TableCell>{t("violation.location")}</TableCell>
+                            <TableCell>{t("violation.fine")}</TableCell>
+                            <TableCell>{t("violation.status")}</TableCell>
+
                         </TableRow>
                     </TableHead>
                     <TableBody>
-                        <TableRow>
-                            <TableCell>05/02/2025</TableCell>
-                            <TableCell>Vượt đèn đỏ</TableCell>
-                            <TableCell>3.000.000đ</TableCell>
-                        </TableRow>
+                        {edit?.violations?.map((item, idx) => (
+                            <TableRow key={idx} >
+                                <TableCell>{item.plate}</TableCell>
+                                <TableCell>{item.dateTime}</TableCell>
+                                <TableCell>{item.behavior}</TableCell>
+                                <TableCell>{item.vehicleType}</TableCell>
+                                <TableCell>{item.location}</TableCell>
+                                <TableCell>{item.fine}</TableCell>
+                                <TableCell>{item.status}</TableCell>
+                                <TableCell>
+                                    <Chip
+                                        label={t(`inspection.results.${item.result}`)}
+                                        color={item.result === "pass" ? "success" : "error"}
+                                        size="small"
+                                    />
+                                </TableCell>
+                            </TableRow>
+
+                        ))}
+
                     </TableBody>
                 </Table>
             </TableContainer>

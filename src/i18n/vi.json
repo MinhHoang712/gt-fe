@@ -16,5 +16,14 @@
       "sat": "T7",
       "sun": "CN"
     }
+  },
+  "vehicle": {
+    "plate": "Biển số xe",
+    "owner": "Chủ phương tiện",
+    "brand": "Hãng xe",
+    "type": "Loại xe",
+    "inspectionExpiry": "Hạn đăng kiểm",
+    "reportLost" : "Báo mất",
+    "status": "Trạng thái"  
   }
 }
